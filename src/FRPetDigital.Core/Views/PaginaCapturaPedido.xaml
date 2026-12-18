@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FRPetDigital.Core.Views.PaginaCapturaPedido"
+             Title="FR Pet Digital – Nuevo Pedido">
+    <ScrollView Padding="16">
+        <StackLayout Spacing="10">
+            <Label Text="Cliente:" FontAttributes="Bold" />
+            <Entry x:Name="campo_cliente" Placeholder="Ej. Laura Gómez" MaxLength="60" Keyboard="Text" />
+
+            <Label Text="Subtotal de productos (COP):" FontAttributes="Bold" />
+            <Entry x:Name="campo_subtotal" Placeholder="Ej. 50000" MaxLength="10" Keyboard="Numeric" />
+
+            <Label Text="Distancia estimada (km):" FontAttributes="Bold" />
+            <Entry x:Name="campo_distancia_km" Placeholder="Ej. 5.0" MaxLength="5" Keyboard="Numeric" />
+
+            <Label Text="Categoría:" FontAttributes="Bold" />
+            <Picker x:Name="selector_categoria" Title="Seleccione categoría" />
+
+            <StackLayout Orientation="Horizontal" VerticalOptions="Center">
+                <Label Text="Horario nocturno (20:00 a 06:00)" VerticalOptions="Center" HorizontalOptions="StartAndExpand" />
+                <Switch x:Name="interruptor_nocturno" IsToggled="False" />
+            </StackLayout>
+
+            <Label x:Name="texto_mensaje_validacion" TextColor="Red" FontSize="13" />
+            <ActivityIndicator x:Name="indicador_progreso" IsRunning="False" Color="#0F3D2E" />
+            <Button x:Name="boton_calcular_domicilio" Text="Calcular y Guardar Pedido"
+                    BackgroundColor="#0F3D2E" TextColor="White" Clicked="OnGuardarPedidoClicked" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
